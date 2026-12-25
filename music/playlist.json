@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{% assign comma = false %}
+{% for song in site.static_files %}
+  {% assign folder = song.path | slice: 0, 7 %}
+  {% assign extension = song.extname | downcase %}
+  {% if folder == '/music/' and extension == '.mp3' %}
+    {% if comma %},{% endif %}{{ song.path | remove_first: '/music/' | jsonify }}
+    {% assign comma = true %}
+  {% endif %}
+{% endfor %}
+]
